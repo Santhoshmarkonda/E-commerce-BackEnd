@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
+import User from "../models/User.js";
 
-const authMiddleware = (req, res, next) => {
+const authMiddleware = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -14,8 +15,16 @@ const authMiddleware = (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    req.userId = decoded.userId;
-    req.role = decoded.role;
+    const user = await User.findById(decoded.userId).select("role");
+
+    if (!user) {
+      return res.status(401).json({
+        message: "User not found or no longer exists",
+      });
+    }
+
+    req.userId = user._id;
+    req.role = user.role;
 
     next();
   } catch (error) {

@@ -19,6 +19,11 @@ const productSchema = new mongoose.Schema(
       min: 0,
     },
 
+    originalPrice: {
+      type: Number,
+      min: 0,
+    },
+
     category: {
       type: String,
       required: true,
@@ -29,6 +34,7 @@ const productSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      default: "STYLIN",
     },
 
     thumbnail: {
@@ -36,9 +42,30 @@ const productSchema = new mongoose.Schema(
       required: true,
     },
 
+    images: {
+      type: [String],
+      default: [],
+    },
+
+    sizes: {
+      type: [String],
+      default: ["S", "M", "L", "XL"],
+    },
+
+    colors: {
+      type: [String],
+      default: ["Jet Black", "Warm Ivory", "Forest Green"],
+    },
+
+    sku: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
     rating: {
       type: Number,
-      default: 0,
+      default: 4.5,
       min: 0,
       max: 5,
     },
@@ -47,6 +74,21 @@ const productSchema = new mongoose.Schema(
       type: Number,
       default: 0,
       min: 0,
+    },
+
+    isTrending: {
+      type: Boolean,
+      default: false,
+    },
+
+    isBestSeller: {
+      type: Boolean,
+      default: false,
+    },
+
+    isNewArrival: {
+      type: Boolean,
+      default: true,
     },
   },
   {

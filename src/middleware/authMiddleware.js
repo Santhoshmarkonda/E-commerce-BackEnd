@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import { normalizeRole } from "../utils/roles.js";
 
 const authMiddleware = async (req, res, next) => {
   try {
@@ -15,7 +16,7 @@ const authMiddleware = async (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    const user = await User.findById(decoded.userId).select("role");
+    const user = await User.findById(decoded.userId).select("role name email");
 
     if (!user) {
       return res.status(401).json({
@@ -24,7 +25,8 @@ const authMiddleware = async (req, res, next) => {
     }
 
     req.userId = user._id;
-    req.role = user.role;
+    req.role = normalizeRole(user.role);
+    req.user = user;
 
     next();
   } catch (error) {

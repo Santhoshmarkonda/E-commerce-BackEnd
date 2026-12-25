@@ -15,6 +15,11 @@ const cartSchema = new mongoose.Schema(
           ref: "Product",
           required: true,
         },
+        size: {
+          type: String,
+          trim: true,
+          default: "M",
+        },
         quantity: {
           type: Number,
           required: true,
